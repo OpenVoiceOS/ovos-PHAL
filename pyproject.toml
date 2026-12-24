@@ -40,9 +40,9 @@ mk1 = [
 mk2 = [
     "ovos-PHAL-plugin-hotkeys>=0.1.3a1,<1.0.0"
 ]
-mk2dev = [
-    "ovos-PHAL-plugin-mk2-fan-control>=0.0.3a1,<1.0.0"
-]
+# kept so that ovos_PHAL[mk2dev] still resolves; the SJ201 kernel driver
+# controls the fan
+mk2dev = []
 test = [
     "pytest",
     "pytest-cov"
