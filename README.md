@@ -17,7 +17,7 @@ pip install ovos_PHAL[linux]   # alsa, system, network-manager, wallpaper-manage
 pip install ovos_PHAL[mac]     # ovos-phal-plugin-mac
 pip install ovos_PHAL[mk1]     # ovos-PHAL-plugin-mk1
 pip install ovos_PHAL[mk2]     # ovos-PHAL-plugin-hotkeys
-pip install ovos_PHAL[mk2dev]  # ovos-PHAL-plugin-mk2-fan-control
+pip install ovos_PHAL[mk2dev]  # installs no plugin
 pip install ovos_PHAL[extras]  # ipgeo, connectivity-events, oauth
 ```
 
