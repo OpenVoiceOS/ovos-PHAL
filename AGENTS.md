@@ -48,5 +48,5 @@ Keep the pages and the source in step:
 
 - Change the plugin extras in `pyproject.toml` and the table in `docs/plugins.md` together. `docs/check_examples.py` compares them.
 - The same script compares the constructor arguments, service names, status queries and configuration keys.
-- Do not edit `ovos_PHAL/version.py`. `.github/workflows/release_workflow.yml` publishes an alpha after each merge to `dev`.
+- Do not edit `ovos_PHAL/version.py`. `.github/workflows/release_workflow.yml` increments the version and publishes an alpha after a merge to `dev`. A merge that changes only documentation publishes no alpha. A merged pull request of `allcontributors[bot]` or `pre-commit-ci[bot]` publishes no alpha.
 - Open a pull request against `dev`.
