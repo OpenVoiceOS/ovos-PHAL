@@ -114,6 +114,11 @@ class PHAL:
             self.status.set_error(e)
 
     def shutdown(self):
+        for name, plugin in self.drivers.items():
+            try:
+                plugin.shutdown()
+            except Exception:
+                LOG.exception(f"failed to shut down PHAL plugin: {name}")
         if getattr(self, "installer", None):
             self.installer.shutdown()
         self.status.set_stopping()
