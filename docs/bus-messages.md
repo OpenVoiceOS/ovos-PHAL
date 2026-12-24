@@ -58,7 +58,7 @@ The `error` value is `pip disabled in mycroft.conf`, `no packages to install` or
 
 ### Installer settings
 
-`ovos-utils` reads these keys from the `skills.installer` section of `mycroft.conf`:
+`ovos-utils` reads these keys from the `skills.installer` section of `mycroft.conf`. The source of the keys, the topics and the error values is [`ovos_utils/skill_installer.py`](https://github.com/OpenVoiceOS/ovos-utils/blob/dev/ovos_utils/skill_installer.py):
 
 | Key | Default | Effect |
 |---|---|---|

@@ -28,7 +28,7 @@ uv pip install --python .venv/bin/python --prerelease=allow -e ".[test]"
 
 `.github/workflows/coverage.yml` runs the same tests with coverage of `ovos_PHAL`.
 
-`.github/workflows/lint.yml` runs ruff. The result is a report, and it does not block a merge.
+`.github/workflows/lint.yml` runs ruff and actionlint. The ruff result is a report, and it does not fail the job. An actionlint finding in a file of `.github/workflows` fails the job.
 
 ```bash
 ruff check

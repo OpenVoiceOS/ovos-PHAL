@@ -31,7 +31,7 @@ uv pip install --prerelease=allow "ovos_PHAL[linux,extras]"
 | `mac` | `ovos-phal-plugin-mac` | see its repository | see its repository | [System functions of macOS](https://github.com/OscillateLabsLLC/ovos-phal-plugin-mac) |
 | `mk1` | `ovos-PHAL-plugin-mk1` | `ovos-phal-mk1` | user, admin | [Mycroft Mark 1 hardware](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-mk1) |
 | `mk2` | `ovos-PHAL-plugin-hotkeys` | `ovos-PHAL-plugin-hotkeys` | user | [Key presses to bus messages](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-hotkeys) |
-| `mk2dev` | `ovos-PHAL-plugin-mk2-fan-control` | see its repository | see its repository | [Fan control of the Mark 2 development kit](https://github.com/builderjer/ovos-PHAL-plugin-mk2-v6-fan-control) |
+| `mk2dev` | `ovos-PHAL-plugin-mk2-fan-control` | `ovos-PHAL-plugin-mk2-v6-fan-control` | user | [Fan control of the Mark 2 development kit](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-mk2-v6-fan-control) |
 
 In the Groups column, "user" means `opm.phal` and "admin" means `opm.phal.admin`. The names and groups come from each plugin package, so its repository is the authority.
 

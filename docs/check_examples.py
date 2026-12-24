@@ -102,8 +102,10 @@ for page in PAGES:
             errors.append(f"{page.name}: broken link {target}")
 print(f"checked {blocks} code block(s) in {len(PAGES)} page(s)")
 
-documented_keys = sorted({r[0].split(".")[-1] for r in rows("docs/configuration.md", "Key")
-                          if r[0].startswith("PHAL.")})
+documented_keys = sorted({r[0].split(".")[-1]
+                          for page in ("README.md", "docs/configuration.md")
+                          for r in rows(page, "Key")
+                          if r[0].startswith("PHAL.") and not r[0].endswith(">")})
 read_keys = sorted({k for path in ("ovos_PHAL/service.py", "ovos_PHAL/admin.py")
                     for k in re.findall(r'config\.get\("(\w+)"\)', (ROOT / path).read_text())})
 same("plugin block keys the services read", documented_keys, read_keys)
