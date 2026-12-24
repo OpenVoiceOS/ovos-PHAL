@@ -1,3 +1,5 @@
+from threading import Thread
+
 from ovos_plugin_manager.phal import find_phal_plugins
 from ovos_config import Configuration
 from ovos_utils.log import LOG
@@ -34,6 +36,10 @@ class PHAL:
         watchdog: (callable) function to call periodically indicating
                   operational status.
     """
+
+    # seconds each plugin gets to shut down; the mk1 plugin waits 2 s for each
+    # of its threads
+    PLUGIN_SHUTDOWN_TIMEOUT = 10
 
     def __init__(self, config=None, bus=None,
                  on_ready=on_ready, on_error=on_error,
@@ -113,12 +119,24 @@ class PHAL:
             LOG.exception(e)
             self.status.set_error(e)
 
+    @staticmethod
+    def _shutdown_plugin(name, plugin):
+        try:
+            plugin.shutdown()
+        except Exception:
+            LOG.exception(f"failed to shut down PHAL plugin: {name}")
+
     def shutdown(self):
         for name, plugin in self.drivers.items():
-            try:
-                plugin.shutdown()
-            except Exception:
-                LOG.exception(f"failed to shut down PHAL plugin: {name}")
+            # a daemon thread, so that a plugin that hangs cannot keep the
+            # process alive
+            thread = Thread(target=self._shutdown_plugin, args=(name, plugin),
+                            daemon=True)
+            thread.start()
+            thread.join(self.PLUGIN_SHUTDOWN_TIMEOUT)
+            if thread.is_alive():
+                LOG.warning(f"PHAL plugin {name} did not shut down in "
+                            f"{self.PLUGIN_SHUTDOWN_TIMEOUT} s, going on")
         if getattr(self, "installer", None):
             self.installer.shutdown()
         self.status.set_stopping()
