@@ -67,3 +67,22 @@ class TestService(unittest.TestCase):
         mock_plugins["mock_disabled_plugin"].validator.validate.return_value = False
         self.service.load_plugins()
         self.assertEqual(self.service.drivers, {})
+
+class TestShutdown(unittest.TestCase):
+    def check(self, cls):
+        service = cls(_MOCK_CONFIG, FakeBus())
+        broken, working = Mock(), Mock()
+        broken.shutdown.side_effect = RuntimeError
+        service.drivers = {"broken": broken, "working": working}
+        service.shutdown()
+        broken.shutdown.assert_called_once_with()
+        working.shutdown.assert_called_once_with()
+
+    def test_plugins_are_shut_down(self):
+        from ovos_PHAL.service import PHAL
+        self.check(PHAL)
+
+    def test_admin_plugins_are_shut_down(self):
+        from ovos_PHAL.admin import AdminPHAL
+        self.check(AdminPHAL)
+
